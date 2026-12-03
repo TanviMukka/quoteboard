@@ -384,7 +384,7 @@ function App() {
   // ---------- DERIVED VALUES ----------
   // "Printing" = waiting for the quote, or the paper is still sliding out
   const printing = loading || (feeding && stripVisible);
-  const screenText = printing ? "hello..." : notice || "READY";
+  const screenText = printing ? "PRINTING..." : notice || "READY";
 
   const trashOpen =
     flyer !== null && (flyer.kind === "discard" || flyer.kind === "delete");
