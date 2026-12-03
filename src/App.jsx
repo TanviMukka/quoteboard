@@ -101,8 +101,6 @@ function App() {
 
   // ---------- FETCHING ----------
   async function fetchQuote() {
-    setLoading(true);
-
     try {
       const response = await fetch("https://dummyjson.com/quotes/random");
       if (!response.ok) throw new Error("Bad response");
@@ -180,6 +178,7 @@ function App() {
       launchFlyer(stripRef.current, trashRef, "discard", quote, 0.05, null);
     }
     setStripVisible(true);
+    setLoading(true);
     fetchQuote();
   }
 
@@ -385,7 +384,7 @@ function App() {
   // ---------- DERIVED VALUES ----------
   // "Printing" = waiting for the quote, or the paper is still sliding out
   const printing = loading || (feeding && stripVisible);
-  const screenText = printing ? "PRINTING..." : notice || "READY";
+  const screenText = printing ? "hello..." : notice || "READY";
 
   const trashOpen =
     flyer !== null && (flyer.kind === "discard" || flyer.kind === "delete");
